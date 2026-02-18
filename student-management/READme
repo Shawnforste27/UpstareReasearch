@@ -1,0 +1,60 @@
+# MERN Stack App
+
+Full-stack app with **Node/Express/MongoDB backend** and **React + Vite frontend**.
+
+---
+
+## Structure
+
+```
+server/ → API (Node + Express + MongoDB)
+client/ → Frontend (React + Redux + MUI)
+```
+
+---
+
+## Setup
+
+### Backend
+
+```bash
+cd server
+npm install
+```
+
+Create `.env`
+
+```
+PORT=5000
+MONGO_URI=your_mongodb_uri
+```
+
+Run:
+
+```bash
+npm start
+```
+
+### Frontend
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Frontend → http://localhost:5173
+Backend → http://localhost:5000
+
+---
+
+## 🛠 Tech Stack
+
+**Backend:** Express, Mongoose, bcrypt, dotenv, cors
+**Frontend:** React 19, Redux Toolkit, React Router, Axios, Material UI, Recharts
+
+---
+
+## 📄 License
+
+ISC

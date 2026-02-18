@@ -1,0 +1,97 @@
+import axios from 'axios';
+import {
+    getRequest,
+    getSuccess,
+    getFailed,
+    getError,
+    getStudentsSuccess,
+    detailsSuccess,
+    getFailedTwo,
+    getSubjectsSuccess,
+    getSubDetailsSuccess,
+    getSubDetailsRequest
+} from './sclassSlice';
+
+const BASE_URL = import.meta.env.VITE_BASE_URL;
+
+// GET ALL CLASSES
+export const getAllSclasses = (id, address) => async (dispatch) => {
+    dispatch(getRequest());
+    try {
+        const result = await axios.get(`${BASE_URL}/${address}List/${id}`);
+        if (result.data.message) {
+            dispatch(getFailedTwo(result.data.message));
+        } else {
+            dispatch(getSuccess(result.data));
+        }
+    } catch (error) {
+        dispatch(getError(error.message));
+    }
+};
+
+// GET STUDENTS OF CLASS
+export const getClassStudents = (id) => async (dispatch) => {
+    dispatch(getRequest());
+    try {
+        const result = await axios.get(`${BASE_URL}/Sclass/Students/${id}`);
+        if (result.data.message) {
+            dispatch(getFailedTwo(result.data.message));
+        } else {
+            dispatch(getStudentsSuccess(result.data));
+        }
+    } catch (error) {
+        dispatch(getError(error.message));
+    }
+};
+
+// GET CLASS DETAILS
+export const getClassDetails = (id, address) => async (dispatch) => {
+    dispatch(getRequest());
+    try {
+        const result = await axios.get(`${BASE_URL}/${address}/${id}`);
+        dispatch(detailsSuccess(result.data));
+    } catch (error) {
+        dispatch(getError(error.message));
+    }
+};
+
+// GET SUBJECT LIST
+export const getSubjectList = (id, address) => async (dispatch) => {
+    dispatch(getRequest());
+    try {
+        const result = await axios.get(`${BASE_URL}/${address}/${id}`);
+        if (result.data.message) {
+            dispatch(getFailed(result.data.message));
+        } else {
+            dispatch(getSubjectsSuccess(result.data));
+        }
+    } catch (error) {
+        dispatch(getError(error.message));
+    }
+};
+
+// GET FREE SUBJECTS FOR TEACHER
+export const getTeacherFreeClassSubjects = (id) => async (dispatch) => {
+    dispatch(getRequest());
+    try {
+        const result = await axios.get(`${BASE_URL}/FreeSubjectList/${id}`);
+        if (result.data.message) {
+            dispatch(getFailed(result.data.message));
+        } else {
+            dispatch(getSubjectsSuccess(result.data));
+        }
+    } catch (error) {
+        dispatch(getError(error.message));
+    }
+};
+
+// GET SUBJECT DETAILS
+export const getSubjectDetails = (id, address) => async (dispatch) => {
+    dispatch(getSubDetailsRequest());
+    try {
+        const result = await axios.get(`${BASE_URL}/${address}/${id}`);
+        dispatch(getSubDetailsSuccess(result.data));
+    } catch (error) {
+        dispatch(getError(error.message));
+    }
+};
